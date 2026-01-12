@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maquininhas Ton — Compare, Assista e Compre Revenda</title>
+  <meta name="description" content="Compare os modelos Ton, assista vídeos, tire dúvidas e compre pelos meus links de revenda. Destaque para T3 e T3 Smart." />
+  <meta name="author" content="PASA Rodrigo" />
+  <!-- Open Graph -->
+  <meta property="og:title" content="Maquininhas Ton — Compare, Assista e Compre" />
+  <meta property="og:description" content="Escolha seu modelo Ton, veja vídeos e finalize a compra com meu link de revendedor. Central de dúvidas sem WhatsApp." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/t3.png" />
+  <meta property="og:url" content="https://seu-dominio.com/" />
+  
+  <!-- Google Fonts: Inter (preconnect + stylesheet) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+  :root{
+    --brand:#00D700; --brand-dark:#000; --bg:#f9fff9; --text:#1b2130;
+    --muted:#5b6270; --card:#fff; --border:#e7ebf3; --shadow:0 10px 30px rgba(0,0,0,.08);
+    --radius:14px; --fade:400ms; --hover:200ms; --reveal:500ms;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .container{max-width:1140px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid var(--border)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
+  .logo{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--brand-dark)}
+  .logo img{height:36px;width:auto}
+  nav ul{display:flex;gap:16px;list-style:none;margin:0;padding:0}
+  nav a{padding:8px 12px;border-radius:8px;color:var(--muted);transition:background var(--hover) ease,color var(--hover) ease}
+  nav a:hover{background:#eafde8;color:#065d06}
+  .note{font-size:.82rem;color:#7b8295}
+
+  /* Carrossel slim */
+  .top-carousel{ background:#eafde8; border-bottom:1px solid var(--border); }
+  .top-carousel .wrap{ padding:16px 24px; min-height:84px; position:relative; }
+  .slides{ position:relative; min-height:84px; }
+  .plan-slide{
+    position:absolute; left:0; right:0; display:flex; align-items:center; justify-content:space-between; gap:10px;
+    opacity:0; transform:translateY(6px) scale(0.995); transition:opacity var(--fade) ease, transform var(--fade) ease;
+  }
+  .plan-slide.active{ opacity:1; transform:translateY(0) scale(1); }
+  .plan-title{ font-size:1.05rem; font-weight:800; color:#065d06; display:flex; align-items:center; gap:8px; }
+  .plan-dot{ width:12px; height:12px; border-radius:50%; background:var(--brand); }
+  .plan-cta{ display:flex; gap:8px; flex-wrap:wrap; }
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;font-weight:700;border:2px solid transparent;transition:transform var(--hover) ease, box-shadow var(--hover) ease, background var(--hover) ease, color var(--hover) ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--brand);color:#000;box-shadow:var(--shadow)}
+  .btn-outline{background:#fff;border-color:var(--brand);color:#065d06}
+  .btn-outline:hover{background:#eafde8}
+  .carousel-dots{ position:absolute; right:16px; top:50%; transform:translateY(-50%); display:flex; gap:6px; }
+  .carousel-dots button{ width:9px; height:9px; border-radius:50%; border:none; background:#b8eeb8; cursor:pointer; }
+  .carousel-dots button.active{ background:var(--brand); }
+  .top-carousel .arrow{
+    position:absolute; top:50%; transform:translateY(-50%); width:34px; height:34px; border:none; border-radius:50%;
+    background:rgba(6,93,6,.15); color:#065d06; font-size:22px; line-height:34px; text-align:center; cursor:pointer;
+    transition:background var(--hover) ease, transform var(--hover) ease; z-index:2;
+  }
+  .top-carousel .arrow.prev{ left:12px; } .top-carousel .arrow.next{ right:12px; }
+  .top-carousel .arrow:hover{ background:rgba(0,215,0,.25); transform:translateY(-50%) scale(1.05); }
+
+  /* Hero */
+  .hero{background:linear-gradient(180deg,#f2fff2,#ffffff)}
+  .hero-wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;padding:38px 0;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:#eafde8;border:1px solid #b6f3b6;font-weight:600;color:#065d06;font-size:.9rem;transition:filter var(--hover) ease}
+  .badge:hover{filter:brightness(1.05)}
+  .hero h1{margin:12px 0 10px;font-size:2rem;color:var(--brand-dark);line-height:1.2}
+  .hero p{margin:0 0 16px;color:var(--muted)}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-card{background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:18px;transition:transform var(--hover) ease, box-shadow var(--hover) ease}
+  .hero-card:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(0,0,0,.10)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .chip{padding:6px 10px;border-radius:10px;background:#f0f6ff;border:1px solid #d6e6ff;color:#174080;font-weight:600;font-size:.85rem;transition:filter var(--hover) ease, transform var(--hover) ease}
+  .chip:hover{filter:brightness(1.05);transform:translateY(-2px)}
+
+  /* Seções */
+  section{padding:40px 0}
+  .section-title{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+  .mark{width:12px;height:12px;border-radius:3px;background:var(--brand)}
+  .muted{color:var(--muted)}
+
+  /* Comparador */
+  .compare{background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:14px}
+  .compare table{width:100%;border-collapse:collapse}
+  .compare th,.compare td{padding:10px;border-bottom:1px solid var(--border);text-align:left;font-size:.95rem}
+  .compare th{color:var(--brand-dark)}
+  .pill{display:inline-block;padding:4px 8px;border-radius:999px;background:#e8fff5;color:#064c37;border:1px solid #bff0dd;font-weight:600;font-size:.82rem}
+
+  /* Produtos */
+  .filterbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .filter-btn{padding:8px 12px;border:1px solid var(--border);border-radius:999px;background:#fff;color:var(--brand-dark);cursor:pointer;transition:background var(--hover) ease,color var(--hover) ease}
+  .filter-btn.active{background:#eafde8;border-color:#b6f3b6;color:#065d06}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;transition:transform var(--hover) ease, box-shadow var(--hover) ease}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(0,0,0,.10)}
+  .card-media{padding:16px;background:#f7f9ff}
+  .card-body{padding:16px;display:flex;flex-direction:column;gap:8px}
+  .price{font-weight:700;color:var(--brand-dark)}
+  .old-price{text-decoration:line-through;color:#888;margin-right:8px}
+  .features{font-size:.93rem;color:var(--muted)}
+  .card-actions{padding:16px;display:flex;gap:10px;border-top:1px solid var(--border)}
+  .btn-buy{flex:1}
+
+  /* Central de Dúvidas */
+  .help{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+  .searchbar{display:flex;gap:8px}
+  .searchbar input{flex:1;padding:12px 14px;border:1px solid var(--border);border-radius:10px}
+  .accordion{display:grid;gap:10px;margin-top:12px}
+  .qa{background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+  .qa h4{margin:0;padding:12px 14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:background var(--hover) ease}
+  .qa h4:hover{background:#f6fff6}
+  .qa .a{display:none;padding:0 14px 14px;color:var(--muted);animation:fadeIn var(--fade) ease}
+  .qa.open .a{display:block}
+
+  /* Rodapé */
+  footer{padding:28px 0;background:#000;color:#b9c7e6;margin-top:24px}
+  .footer-cols{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+  .footer a{color:#e3ecff;text-decoration:underline}
+
+  /* Reveals */
+  .reveal{opacity:0;transform:translateY(12px);transition:opacity var(--reveal) ease, transform var(--reveal) ease}
+  .reveal.in-view{opacity:1;transform:translateY(0)}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+  /* ===== Assistente empilhado ===== */
+  #assistente .advisor .box{ display:grid; gap:10px; }
+  #assistente .advisor .box label{ display:block; margin:6px 0; line-height:1.25; }
+  #assistente .advisor .box select{ display:block; width:100%; max-width:520px; margin-top:6px; }
+  #assistente .advisor .box #btn-recomendar{ display:inline-flex; margin-top:6px; }
+
+  /* Responsivo */
+  @media (max-width: 1024px){
+    .hero-wrap{grid-template-columns:1fr}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .help{grid-template-columns:1fr}
+    #assistente .advisor{ grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px){
+    .grid{grid-template-columns:1fr}
+    .nav{height:auto;flex-direction:column;gap:10px;padding:10px 0}
+    .top-carousel .wrap{ padding:14px 16px; min-height:92px; }
+    .plan-slide{ flex-direction:column; align-items:flex-start; gap:8px; }
+    .carousel-dots{ position:static; transform:none; margin-left:auto; }
+    .top-carousel .arrow{ width:30px; height:30px; font-size:20px; line-height:30px; }
+    .top-carousel .arrow.prev{ left:8px; } .top-carousel .arrow.next{ right:8px; }
+  }
+
+  /* ======== CARD DO YOUTUBE (SEM EMBED) ======== */
+  .yt-card{
+    position:relative; display:block; width:100%; border-radius:14px; overflow:hidden;
+    background:#000; box-shadow:var(--shadow); border:1px solid var(--border);
+    aspect-ratio:16/9;
+    transition:transform var(--hover) ease, box-shadow var(--hover) ease;
+  }
+  .yt-card:hover{ transform:translateY(-2px); box-shadow:0 14px 36px rgba(0,0,0,.10); }
+
+  .yt-thumb{
+    position:absolute; inset:0;
+    background:
+      linear-gradient(0deg, rgba(0,0,0,.12), rgba(0,0,0,.12)),
+      url('assets/video-thumb.png') center/cover no-repeat;
+  }
+
+  .yt-overlay{
+    position:absolute; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:12px; color:#fff; text-align:center;
+    pointer-events:none;
+  }
+  .yt-play{ filter: drop-shadow(0 4px 10px rgba(0,0,0,.35)); }
+  .yt-cta{
+    font-weight:800; background:rgba(0,0,0,.65); padding:8px 14px; border-radius:999px;
+    border:1px solid rgba(255,255,255,.35);
+  }
+  .yt-card:focus-visible{ outline:3px solid var(--brand); outline-offset:3px; }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav" aria-label="Cabeçalho">
+      <div class="logo">
+        <img src="assets/logo-ton.png" alt="Logo Ton" />
+        <span>Revenda Ton • </span>
+      </div>
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="#home">Início</a></li>
+          <li><a href="#produtos">Produtos</a></li>
+          <li><a href="#comparador">Comparador</a></li>
+          <li><a href="#ajuda">Central de Dúvidas</a></li>
+        </ul>
+      </nav>
+      <div class="note" aria-label="Aviso de suporte">Autoatendimento •</div>
+    </div>
+  </header>
+
+  <!-- Carrossel slim de planos -->
+  <div class="top-carousel" aria-label="Planos Ton">
+    <div class="container wrap">
+      <!-- Setas -->
+      <button class="arrow prev" aria-label="Slide anterior" title="Anterior">‹</button>
+      <button class="arrow next" aria-label="Próximo slide" title="Próximo">›</button>
+
+      <!-- Slides -->
+      <div class="slides">
+        <div class="plan-slide active" data-i="0">
+          <div class="plan-title"><span class="plan-dot"></span>Plano Ton Max (MEI e PJ) • Mais vantagens</div>
+          <div class="plan-cta">
+            <a class="btn btn-outline" target="_blank" rel="noopener" href="https://ton.com.br/checkout/cart/?productId=TONMAXMEI_TIER_S920&referrer=55ADCFFB-C813-4BEB-87C7-0AAFB7B92A8F&userAnticipation=0&userTag=tonmaxmei_tier&utm_medium=invite_share&utm_source=revendedor">Ver T3 Max</a>
+            <a class="btn btn-outline" target="_blank" rel="noopener" href="https://ton.com.br/checkout/cart/?productId=TONMAXMEI_TIER_SMART_POS&referrer=55ADCFFB-C813-4BEB-87C7-0AAFB7B92A8F&userAnticipation=0&userTag=tonmaxmei_tier&utm_medium=invite_share&utm_source=revendedor">Ver T3 Smart Max</a>
+          </div>
+        </div>
+        <div class="plan-slide" data-i="1">
+          <div class="plan-title"><span class="plan-dot"></span>Plano Ton Pro • Equilíbrio e custo‑benefício</div>
+          <div class="plan-cta">
+            <a class="btn btn-outline" target="_blank" rel="noopener" href="https://ton.com.br/checkout/cart/?productId=TONPRO_TIER_NOV24_SMART_POS_B&referrer=55ADCFFB-C813-4BEB-87C7-0AAFB7B92A8F&userAnticipation=0&userTag=tonpro_tier_nov24_b&utm_medium=invite_share&utm_source=revendedor">Ver T3 Smart Pro</a>
+            <a class="btn btn-outline" target="_blank" rel="noopener" href="https://ton.com.br/checkout/cart/?productId=TONPRO_TIER_NOV24_D195_B&referrer=55ADCFFB-C813-4BEB-87C7-0AAFB7B92A8F&userAnticipation=0&userTag=tonpro_tier_nov24_b&utm_medium=invite_share&utm_source=revendedor">Ver T2 Pro</a>
+          </div>
+        </div>
+        <div class="plan-slide" data-i="2">
+          <div class="plan-title"><span class="plan-dot"></span>Plano Ton Super • Oferta agressiva</div>
+          <div class="plan-cta">
+            <a class="btn btn-outline" target="_blank" rel="noopener" href="https://ton.com.br/checkout/cart/?productId=TONSUPER_S920&referrer=55ADCFFB-C813-4BEB-87C7-0AAFB7B92A8F&userAnticipation=0&userTag=tonsuper&utm_medium=invite_share&utm_source=revendedor">Ver T3 Super</a>
+            <a class="btn btn-outline" target="_blank" rel="noopener" href="https://ton.com.br/checkout/cart/?productId=TONSUPER_D195&referrer=55ADCFFB-C813-4BEB-87C7-0AAFB7B92A8F&userAnticipation=0&userTag=tonsuper&utm_medium=invite_share&utm_source=revendedor">Ver T2 Super</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dots -->
+      <div class="carousel-dots" aria-hidden="true">
+        <button class="active" aria-label="Ton Max"></button>
+        <button aria-label="Ton Pro"></button>
+        <button aria-label="Ton Super"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section id="home" class="hero reveal">
+    <div class="container hero-wrap">
+      <div>
+        <span class="badge">Oferta destaque • Linha T3</span>
+        <h1>Ton T3 & T3 Smart — mais performance para vender o dia todo</h1>
+        <p>Escolha o modelo ideal, assista a vídeos e conclua a compra pelos meus links de revendedor. Sem filas, sem dúvidas: tudo explicado aqui.</p>
+        <div class="cta-row" role="group" aria-label="Ações principais">
+          <a class="btn btn-primary" target="_blank" rel="noopener" href="https://ton.com.br/checkout/cart/?productId=TONMAXMEI_TIER_S920&referrer=55ADCFFB-C813-4BEB-87C7-0AAFB7B92A8F&userAnticipation=0&userTag=tonmaxmei_tier&utm_medium=invite_share&utm_source=revendedor">Comprar T3</a>
+          <a class="btn btn-outline" target="_blank" rel="noopener" href="https://ton.com.br/checkout/cart/?productId=TONMAXMEI_TIER_SMART_POS&referrer=55ADCFFB-C813-4BEB-87C7-0AAFB7B92A8F&userAnticipation=0&userTag=tonmaxmei_tier&utm_medium=invite_share&utm_source=revendedor">Comprar T3 Smart</a>
+          <a class="btn btn-outline" href="#produtos">Ver todos os modelos</a>
+        </div>
+        <div class="chips" aria-label="Destaques">
+          <span class="chip">Conectividade Wi‑Fi/Chip</span>
+          <span class="chip">Ativação simples</span>
+          <span class="chip">Recibo digital</span>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Imagem destaque T3">
+        <img src="assets/t3.png" alt="Maquininha Ton T3" />
+        <div class="chips" style="margin-top:10px">
+          <span class="chip">Destaque T3</span>
+          <span class="chip">Rápida</span>
+          <span class="chip">Para alto volume</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparador rápido -->
+  <section id="comparador" class="reveal">
+    <div class="container">
+      <div class="section-title"><span class="mark"></span><h2>Comparador rápido</h2></div>
+      <div class="compare" role="table" aria-label="Comparação de modelos">
+        <table>
+          <thead>
+            <tr><th>Modelo</th><th>Conexão</th><th>Recibo</th><th>Uso recomendado</th><th></th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>T1</strong></td><td>Bluetooth + celular</td><td>Digital (app/SMS)</td><td>Início / baixo volume</td><td><span class="pill">Custo inicial menor</span></td></tr>
+            <tr><td><strong>T2+</strong></td><td>Wi‑Fi / (Chip em versões)</td><td>Digital</td><td>Médio volume, mobilidade</td><td><span class="pill">Bateria superior</span></td></tr>
+            <tr><td><strong>T3</strong></td><td>Wi‑Fi + Chip</td><td>Digital</td><td>Alto volume, fila rápida</td><td><span class="pill">Mais desempenho</span></td></tr>
+            <tr><td><strong>T3 Smart</strong></td><td>Wi‑Fi + Chip (Android)</td><td>Digital (apps)</td><td>Gestão e integrações</td><td><span class="pill">Tela maior / apps</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Assistente de escolha -->
+  <section id="assistente" class="reveal">
+    <div class="container">
+      <div class="section-title"><span class="mark"></span><h2>Qual maquininha é ideal para você?</h2></div>
+      <div class="advisor" aria-label="Assistente de escolha" style="background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="box" style="background:#f7faff;border:1px solid #d8e6ff;border-radius:12px;padding:12px">
+          <p class="muted" style="margin:0 0 8px">Responda 3 perguntas rápidas:</p>
+          <label>1) Volume de vendas diário:
+            <select id="q1" aria-label="Volume de vendas">
+              <option value="baixo">Até 20 transações</option>
+              <option value="medio">21 a 60 transações</option>
+              <option value="alto">Mais de 60 transações</option>
+            </select>
+          </label>
+          <label>2) Conexão disponível:
+            <select id="q2" aria-label="Tipo de conexão">
+              <option value="bt">Tenho celular com Bluetooth</option>
+              <option value="wifi">Tenho Wi‑Fi</option>
+              <option value="chip">Prefiro chip de dados</option>
+            </select>
+          </label>
+          <label>3) Prioridade:
+            <select id="q3" aria-label="Prioridade">
+              <option value="preco">Preço inicial menor</option>
+              <option value="bateria">Bateria/desempenho</option>
+              <option value="apps">Tela/Apps/Integrações</option>
+            </select>
+          </label>
+          <button class="btn btn-primary" id="btn-recomendar">Ver recomendação</button>
+        </div>
+        <div class="result" id="resultado" aria-live="polite" style="background:#fff;border:1px dashed #bcd4ff;border-radius:12px;padding:12px">
+          <strong>Recomendação aparecerá aqui.</strong>
+          <p class="muted" style="margin:6px 0 0">Dica: você pode comparar todos os modelos abaixo e assistir aos vídeos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Produtos -->
+  <section id="produtos" class="reveal">
+    <div class="container">
+      <div class="section-title"><span class="mark"></span><h2>Modelos Ton</h2></div>
+      <p class="muted">Escolha seu modelo e finalize a compra com segurança pelo meu link.</p>
+      <div class="filterbar" role="tablist" aria-label="Filtro de modelos">
+        <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Todos</button>
+        <button class="filter-btn" data-filter="T1" role="tab">T1</button>
+        <button class="filter-btn" data-filter="T2+" role="tab">T2+</button>
+        <button class="filter-btn" data-filter="T3" role="tab">T3</button>
+        <button class="filter-btn" data-filter="T3 Smart" role="tab">T3 Smart</button>
+      </div>
+      <div class="grid" id="product-grid">
+        <!-- T1 -->
+        <article class="card" data-category="T1" itemscope itemtype="https://schema.org/Product">
+          <div class="card-media"><img src="assets/t1.png" alt="Ton T1" /></div>
+          <div class="card-body">
+            <h3 itemprop="name">Ton T1</h3>
+            <p class="features" itemprop="description">Compacta, usa o celular via Bluetooth. Recibo digital por app/SMS.</p>
+            <div class="chips"><span class="chip">Bluetooth</span><span class="chip">App Ton</span><span class="chip">Recibo digital</span></div>
+            <p class="price">De <span class="old-price">R$ 29,60</span> por <strong itemprop="offers" itemscope itemtype="https://schema.org/Offer"><span itemprop="priceCurrency" content="BRL">R$</span> <span itemprop="price">26,64</span></strong></p>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-buy" target="_blank" rel="noopener" href="https://ton.com.br/checkout/cart/?productId=TONPRO_TIER_NOV24_D150_B&referrer=55ADCFFB-C813-4BEB-87C7-0AAFB7B92A8F&userAnticipation=0&userTag=tonpro_tier_nov24_b&utm_medium=invite_share&utm_source=revendedor">Comprar T1</a>
+            <a class="btn btn-outline" href="#videos">Ver vídeo</a>
+          </div>
+        </article>
+        <!-- T2+ -->
+        <article class="card" data-category="T2+" itemscope itemtype="https://schema.org/Product">
+          <div class="card-media"><img src="assets/t2.png" alt="Ton T2+" /></div>
+          <div class="card-body">
+            <h3 itemprop="name">Ton T2+</h3>
+            <p class="features" itemprop="description">Mais robusta, ótima bateria. Conexão Wi‑Fi e versões com chip.</p>
+            <div class="chips"><span class="chip">Wi‑Fi</span><span class="chip">Chip (conforme versão)</span><span class="chip">Bateria durável</span></div>
+            <p class="price">De <span class="old-price">R$ 59,28</span> por <strong itemprop="offers" itemscope itemtype="https://schema.org/Offer"><span itemprop="priceCurrency" content="BRL">R$</span> <span itemprop="price">53,35</span></strong></p>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-buy" target="_blank" rel="noopener" href="https://ton.com.br/checkout/cart/?productId=TONPRO_TIER_NOV24_D195_B&referrer=55ADCFFB-C813-4BEB-87C7-0AAFB7B92A8F&userAnticipation=0&userTag=tonpro_tier_nov24_b&utm_medium=invite_share&utm_source=revendedor">Comprar T2+</a>
+            <a class="btn btn-outline" href="#videos">Ver vídeo</a>
+          </div>
+        </article>
+        <!-- T3 -->
+        <article class="card" data-category="T3" itemscope itemtype="https://schema.org/Product">
+          <div class="card-media"><img src="assets/t3.png" alt="Ton T3" /></div>
+          <div class="card-body">
+            <h3 itemprop="name">Ton T3</h3>
+            <p class="features" itemprop="description">Rápida e completa para alto volume. Wi‑Fi + Chip e recibo digital.</p>
+            <div class="chips"><span class="chip">Wi‑Fi</span><span class="chip">Chip 4G</span><span class="chip">Desempenho</span></div>
+            <p class="price">De <span class="old-price">R$ 159,60</span> por <strong itemprop="offers" itemscope itemtype="https://schema.org/Offer"><span itemprop="priceCurrency" content="BRL">R$</span> <span itemprop="price">143,64</span></strong></p>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-buy" target="_blank" rel="noopener" href="https://ton.com.br/checkout/cart/?productId=TONMAXMEI_TIER_S920&referrer=55ADCFFB-C813-4BEB-87C7-0AAFB7B92A8F&userAnticipation=0&userTag=tonmaxmei_tier&utm_medium=invite_share&utm_source=revendedor">Comprar T3</a>
+            <a class="btn btn-outline" href="#videos">Ver vídeo</a>
+          </div>
+        </article>
+        <!-- T3 Smart -->
+        <article class="card" data-category="T3 Smart" itemscope itemtype="https://schema.org/Product">
+          <div class="card-media"><img src="assets/t3-smart.png" alt="Ton T3 Smart" /></div>
+          <div class="card-body">
+            <h3 itemprop="name">Ton T3 Smart</h3>
+            <p class="features" itemprop="description">Experiência Android, tela maior e apps. Ideal para gestão.</p>
+            <div class="chips"><span class="chip">Android</span><span class="chip">Wi‑Fi + Chip</span><span class="chip">Apps e integrações</span></div>
+            <p class="price">De <span class="old-price">R$ 198,00</span> por <strong itemprop="offers" itemscope itemtype="https://schema.org/Offer"><span itemprop="priceCurrency" content="BRL">R$</span> <span itemprop="price">178,20</span></strong></p>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-buy" target="_blank" rel="noopener" href="https://ton.com.br/checkout/cart/?productId=TONMAXMEI_TIER_SMART_POS&referrer=55ADCFFB-C813-4BEB-87C7-0AAFB7B92A8F&userAnticipation=0&userTag=tonmaxmei_tier&utm_medium=invite_share&utm_source=revendedor">Comprar T3 Smart</a>
+            <a class="btn btn-outline" href="#videos">Ver vídeo</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vídeo Único -->
+  <section id="videos" class="reveal">
+    <div class="container">
+      <div class="section-title"><span class="mark"></span><h2>Vídeos explicativos</h2></div>
+      <p class="muted">Veja a maquininha em ação e tire dúvidas em poucos minutos.</p>
+      <div class="video" style="background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);overflow:hidden">
+        <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;background:#000;border-radius:14px">
+          <!-- Card clicável (sem embed) -->
+          <a class="yt-card" href="https://www.youtube.com/watch?v=7EDgbqb51w8" target="_blank" rel="noopener" aria-label="Assistir ao vídeo no YouTube: Explicação das maquininhas Ton">
+            <div class="yt-thumb" role="img" aria-label="Capa do vídeo — Explicação das maquininhas Ton"></div>
+            <div class="yt-overlay">
+              <svg class="yt-play" width="80" height="80" viewBox="0 0 68 48" aria-hidden="true" focusable="false">
+                <path d="M66.52 7.2a8 8 0 00-5.64-5.66C56.16 0 34 0 34 0S11.84 0 7.12 1.54A8 8 0 001.48 7.2 83.3 83.3 0 000 24a83.3 83.3 0 001.48 16.8 8 8 0 005.64 5.66C11.84 48 34 48 34 48s22.16 0 26.88-1.54a8 8 0 005.64-5.66A83.3 83.3 0 0068 24a83.3 83.3 0 00-1.48-16.8z" fill="rgba(0,0,0,.6)"/>
+                <path d="M45 24L27 14v20l18-10z" fill="#fff"/>
+              </svg>
+              <span class="yt-cta">Assistir no YouTube</span>
+            </div>
+          </a>
+          <noscript>
+            <p><a href="https://www.youtube.com/watch?v=7EDgbqb51w8" target="_blank" rel="noopener">Assistir ao vídeo no YouTube</a></p>
+          </noscript>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Central de Dúvidas -->
+  <section id="ajuda" class="reveal">
+    <div class="container">
+      <div class="section-title"><span class="mark"></span><h2>Central de Dúvidas</h2></div>
+      <p class="muted">Busque sua dúvida ou navegue por categorias. Tudo explicado aqui.</p>
+      <div class="help">
+        <!-- Coluna 1: Busca + FAQs -->
+        <div>
+          <div class="searchbar" role="search">
+            <input id="faq-search" type="search" placeholder="Digite: entrega, ativação, taxas, recibo..." aria-label="Buscar dúvidas">
+            <button id="faq-clear" class="btn btn-outline" type="button">Limpar</button>
+          </div>
+          <div class="accordion" id="faq-list">
+            <div class="qa" data-tags="compra escolher modelo recomendação t1 t2 t3 smart">
+              <h4>Como escolher o modelo ideal? <span>+</span></h4>
+              <div class="a">
+                <p>Use o <strong>Assistente de escolha</strong> acima para uma recomendação rápida. Em resumo: <em>T1</em> (entrada + celular), <em>T2+</em> (mobilidade e bateria), <em>T3</em> (alto desempenho), <em>T3 Smart</em> (Android e apps).</p>
+              </div>
+            </div>
+            <div class="qa" data-tags="taxas planos antecipação parcelamento tarifas preço comissão">
+              <h4>Quais são as taxas e planos? <span>+</span></h4>
+              <div class="a">
+                <p>As taxas podem variar por plano e período. No momento da compra pelo link, confira as condições vigentes diretamente na página da Ton e no app após a ativação.</p>
+                <ul>
+                  <li>Planos Ton Max, Ton Pro e Ton Super com condições diferentes.</li>
+                  <li>Antecipação e parcelamento influenciam as tarifas.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="qa" data-tags="cartoes bandeiras aceitas pix contactless nfc">
+              <h4>Quais bandeiras e formas de pagamento são aceitas? <span>+</span></h4>
+              <div class="a">
+                <p>Depende do modelo e habilitações. Verifique as bandeiras listadas na página de compra e confirme no app após ativar sua maquininha.</p>
+              </div>
+            </div>
+            <div class="qa" data-tags="entrega frete prazo rastreio logística status">
+              <h4>Qual é o prazo de entrega e como rastrear? <span>+</span></h4>
+              <div class="a">
+                <p>O prazo e o rastreio são informados no checkout e enviados por e‑mail/SMS. Após a compra, acompanhe pelo link de rastreamento fornecido pela Ton.</p>
+              </div>
+            </div>
+            <div class="qa" data-tags="ativacao configurar primeiro uso app cadastro conexão">
+              <h4>Como ativar a maquininha? <span>+</span></h4>
+              <div class="a">
+                <ol>
+                  <li>Acesse o app da Ton e finalize seu cadastro.</li>
+                  <li>Conecte a maquininha (Bluetooth/Wi‑Fi/Chip conforme o modelo).</li>
+                  <li>Siga o passo a passo no app para ativar e realizar a venda teste.</li>
+                </ol>
+              </div>
+            </div>
+            <div class="qa" data-tags="recibo comprovante sms email imprimir nota">
+              <h4>Como enviar recibo ao cliente? <span>+</span></h4>
+              <div class="a">
+                <p>Envie <strong>recibo digital</strong> por SMS/WhatsApp ou e‑mail via app. Para impressão física, verifique integrações compatíveis com seu modelo.</p>
+              </div>
+            </div>
+            <div class="qa" data-tags="recebimento antecipacao prazo d+ repasse financeiro">
+              <h4>Quando recebo as vendas? <span>+</span></h4>
+              <div class="a">
+                <p>Depende do plano e da antecipação. Você configura e acompanha tudo no app Ton: valores, prazos e relatórios.</p>
+              </div>
+            </div>
+            <div class="qa" data-tags="garantia suporte tecnico manutencao troca assistência">
+              <h4>Existe garantia e suporte técnico? <span>+</span></h4>
+              <div class="a">
+                <p>Sim. A Ton oferece garantia e canais oficiais de suporte. Em falhas, acione pelo app ou siga as instruções de troca/devolução do checkout.</p>
+              </div>
+            </div>
+            <div class="qa" data-tags="devolucao cancelamento arrependimento reembolso contrato">
+              <h4>Posso devolver ou cancelar a compra? <span>+</span></h4>
+              <div class="a">
+                <p>Respeita-se a legislação aplicável e as políticas da Ton. Confira os prazos e condições no checkout e no e‑mail de confirmação.</p>
+              </div>
+            </div>
+            <div class="qa" data-tags="problemas venda erro sem conexao nfc transação falha">
+              <h4>Minha venda falhou. O que fazer? <span>+</span></h4>
+              <div class="a">
+                <ul>
+                  <li>Verifique conexão (Wi‑Fi/Chip/Bluetooth) e bateria.</li>
+                  <li>Reinicie a maquininha e o app.</li>
+                  <li>Confirme dados do cartão e tente novamente.</li>
+                  <li>Se persistir, consulte o app para detalhes do erro e suporte oficial.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Coluna 2: Guias rápidos -->
+        <aside>
+          <div class="compare" aria-label="Guias rápidos">
+            <h3 style="margin:4px 0 8px">Guias rápidos</h3>
+            <ul>
+              <li><span class="tag">Configuração</span> Ativando sua primeira venda</li>
+              <li><span class="tag">Pagamentos</span> Parcelado e antecipação</li>
+              <li><span class="tag">Conta</span> Atualizando dados e repasses</li>
+              <li><span class="tag">Técnico</span> Conectividade e bateria</li>
+            </ul>
+            <hr style="border:none;border-top:1px solid var(--border);margin:12px 0">
+            <h4>Passo a passo: sem conexão?</h4>
+            <ol>
+              <li>Confirme plano de dados/Wi‑Fi.</li>
+              <li>Reinicie a maquininha e o roteador/celular.</li>
+              <li>Esqueça e reconecte (Bluetooth/Wi‑Fi).</li>
+              <li>Atualize o app e faça uma venda teste.</li>
+            </ol>
+            <p class="muted" style="margin:8px 0 0">Persistindo, acione o suporte no app da Ton.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer>
+    <div class="container footer-cols">
+      <div>
+        <h3 style="color:#fff;margin:0 0 6px">Revenda Ton •</h3>
+        <p>Autoatendimento online • </p>
+        <small>Imagens ilustrativas. Condições, prazos e taxas: verifique no checkout da Ton e no app.</small>
+      </div>
+      <div>
+        <p><strong style="color:#fff">Mapa do site</strong></p>
+        <ul style="list-style:none;padding:0;margin:0;display:grid;gap:6px">
+          <li><a href="#produtos">Produtos</a></li>
+          <li><a href="#comparador">Comparador</a></li>
+          <li><a href="#videos">Vídeo</a></li>
+          <li><a href="#ajuda">Central de Dúvidas</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container" style="margin-top:16px">
+      <small>© <span id="year"></span> Revenda Ton. Todos os direitos reservados.</small>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+  // Ano no rodapé
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Rolagem suave para âncoras
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', e=>{
+      const id = a.getAttribute('href');
+      if(id.length>1){
+        e.preventDefault();
+        const el = document.querySelector(id);
+        if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    });
+  });
+
+  // Carrossel topo (fade) com setas, dots e pausa
+  (function(){
+    const slides = Array.from(document.querySelectorAll('.plan-slide'));
+    const dots = Array.from(document.querySelectorAll('.carousel-dots button'));
+    let idx = 0, timer;
+    function show(i){
+      idx = (i + slides.length) % slides.length;
+      slides.forEach((s,j)=>s.classList.toggle('active', j===idx));
+      dots.forEach((d,j)=>d.classList.toggle('active', j===idx));
+    }
+    function next(){ show(idx + 1); }
+    function prev(){ show(idx - 1); }
+    function start(){ timer = setInterval(next, 4000); }
+    function stop(){ clearInterval(timer); }
+    show(0); start();
+    const wrap = document.querySelector('.top-carousel .wrap');
+    wrap.addEventListener('mouseenter', stop);
+    wrap.addEventListener('mouseleave', start);
+    wrap.addEventListener('focusin', stop);
+    wrap.addEventListener('focusout', start);
+    document.querySelector('.arrow.prev').addEventListener('click', ()=>{ stop(); prev(); start(); });
+    document.querySelector('.arrow.next').addEventListener('click', ()=>{ stop(); next(); start(); });
+    dots.forEach((d,i)=> d.addEventListener('click', ()=>{ stop(); show(i); start(); }));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { stop(); prev(); start(); }
+      if (e.key === 'ArrowRight'){ stop(); next(); start(); }
+    });
+  })();
+
+  // Filtro de produtos
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('#product-grid .card');
+  filterBtns.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      filterBtns.forEach(b=>{b.classList.remove('active'); b.setAttribute('aria-selected','false')});
+      btn.classList.add('active'); btn.setAttribute('aria-selected','true');
+      const key = btn.dataset.filter;
+      cards.forEach(card=>{
+        const cat = card.getAttribute('data-category');
+        card.style.display = (key==='all' || key===cat) ? 'flex' : 'none';
+      });
+    });
+  });
+
+  // Assistente de escolha (regra simples)
+  const q1 = document.getElementById('q1');
+  const q2 = document.getElementById('q2');
+  const q3 = document.getElementById('q3');
+  const out = document.getElementById('resultado');
+  document.getElementById('btn-recomendar').addEventListener('click', ()=>{
+    let score = { T1:0, T2p:0, T3:0, T3s:0 };
+    if(q1.value==='baixo'){ score.T1+=2; score.T2p+=1; }
+    if(q1.value==='medio'){ score.T2p+=2; score.T3+=1; }
+    if(q1.value==='alto'){ score.T3+=2; score.T3s+=2; }
+    if(q2.value==='bt'){ score.T1+=2; }
+    if(q2.value==='wifi'){ score.T2p+=1; score.T3+=1; score.T3s+=1; }
+    if(q2.value==='chip'){ score.T3+=2; score.T3s+=2; }
+    if(q3.value==='preco'){ score.T1+=2; }
+    if(q3.value==='bateria'){ score.T2p+=2; score.T3+=1; }
+    if(q3.value==='apps'){ score.T3s+=3; }
+    const pair = Object.entries(score).sort((a,b)=>b[1]-a[1]);
+    const top = pair[0][0];
+    const map = {
+      T1: {nome:'Ton T1', link:'https://ton.com.br/checkout/cart/?productId=TONPRO_TIER_NOV24_D150_B&referrer=55ADCFFB-C813-4BEB-87C7-0AAFB7B92A8F&userAnticipation=0&userTag=tonpro_tier_nov24_b&utm_medium=invite_share&utm_source=revendedor', texto:'Compacta e econômica para começar agora, usando seu celular via Bluetooth.'},
+      T2p:{nome:'Ton T2+', link:'https://ton.com.br/checkout/cart/?productId=TONPRO_TIER_NOV24_D195_B&referrer=55ADCFFB-C813-4BEB-87C7-0AAFB7B92A8F&userAnticipation=0&userTag=tonpro_tier_nov24_b&utm_medium=invite_share&utm_source=revendedor', texto:'Mais autonomia e mobilidade para quem vende o dia todo.'},
+      T3: {nome:'Ton T3', link:'https://ton.com.br/checkout/cart/?productId=TONMAXMEI_TIER_S920&referrer=55ADCFFB-C813-4BEB-87C7-0AAFB7B92A8F&userAnticipation=0&userTag=tonmaxmei_tier&utm_medium=invite_share&utm_source=revendedor', texto:'Desempenho para alto volume, com Wi‑Fi e chip.'},
+      T3s:{nome:'Ton T3 Smart', link:'https://ton.com.br/checkout/cart/?productId=TONMAXMEI_TIER_SMART_POS&referrer=55ADCFFB-C813-4BEB-87C7-0AAFB7B92A8F&userAnticipation=0&userTag=tonmaxmei_tier&utm_medium=invite_share&utm_source=revendedor', texto:'Tela maior e apps Android para gestão completa.'}
+    }[top];
+    out.innerHTML = `
+      <h3>${map.nome}</h3>
+      <p class="muted">${map.texto}</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" target="_blank" rel="noopener" href="${map.link}">Comprar ${map.nome.replace('Ton ','')}</a>
+        <a class="btn btn-outline" href="#comparador">Ver comparador</a>
+      </div>
+    `;
+  });
+
+  // Accordion FAQ
+  document.querySelectorAll('.qa h4').forEach(h=>{
+    h.addEventListener('click', ()=>{
+      const qa = h.parentElement;
+      qa.classList.toggle('open');
+    });
+  });
+
+  // Busca em tempo real na Central de Dúvidas
+  const search = document.getElementById('faq-search');
+  const clearBtn = document.getElementById('faq-clear');
+  const qaList = Array.from(document.querySelectorAll('#faq-list .qa'));
+  function filterFAQ(term){
+    const t = (term||'').trim().toLowerCase();
+    qaList.forEach(qa=>{
+      const hay = (qa.textContent + ' ' + (qa.dataset.tags||'')).toLowerCase();
+      const match = hay.includes(t);
+      qa.style.display = match ? 'block' : (t ? 'none' : 'block');
+      if(!t) qa.classList.remove('open');
+    });
+    if(t){
+      const first = qaList.find(q=>q.style.display==='block');
+      if(first){ first.classList.add('open'); }
+    }
+  }
+  if (search) search.addEventListener('input', e=>filterFAQ(e.target.value));
+  if (clearBtn) clearBtn.addEventListener('click', ()=>{
+    if (search) search.value='';
+    filterFAQ('');
+    if (search) search.focus();
+  });
+
+  // Reveals on scroll
+  (function(){
+    const els = document.querySelectorAll('.reveal');
+    if('IntersectionObserver' in window){
+      const io = new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            entry.target.classList.add('in-view');
+            io.unobserve(entry.target);
+          }
+        });
+      },{root:null,rootMargin:'80px',threshold:0.05});
+      els.forEach(el=>io.observe(el));
+    }else{
+      els.forEach(el=>el.classList.add('in-view'));
+    }
+  })();
+  </script>
+</body>
+</html>
